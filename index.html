@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jungfrau Tours — website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --snow:#F7F9FB;        /* page */
+  --ink:#12233A;         /* text, deep glacier navy */
+  --board:#0B2A4A;       /* SBB-style station board blue */
+  --signal:#D8232A;      /* rail signal red, used sparingly */
+  --lake:#2F6F73;        /* lake teal, secondary */
+  --granite:#5E6875;     /* muted text */
+  --rule:#DCE2E8;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --wrap:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6}
+h1,h2,h3,h4,button,input,select,label,nav,.btn,.ui{font-family:var(--sans)}
+h1,h2,h3{line-height:1.08;margin:0;font-stretch:112%;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,48px);font-weight:750}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.lede{font-size:20px;color:var(--granite);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:6px;padding:14px 22px;font-weight:650;font-size:16px;cursor:pointer;text-decoration:none}
+.btn-red{background:var(--signal);color:#fff}
+.btn-red:hover{background:#b81b21}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.ph{background-image:var(--img,none),linear-gradient(160deg,#2f5d86,#8fb3cf 55%,#e9eff4);background-size:cover;background-position:center} /* photo fallback */
+
+/* concept ribbon */
+.concept{background:var(--ink);color:#c9d6e3;font:500 13px/1.4 var(--sans);text-align:center;padding:8px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(247,249,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.hdr{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--sans);font-stretch:118%}
+.logo-mark{width:34px;height:34px;border-radius:6px;background:var(--signal);display:grid;place-items:center}
+.logo small{display:block;font:500 12px/1.3 var(--sans);font-stretch:100%;color:var(--granite);margin-top:3px}
+nav.main{display:flex;gap:24px;margin-left:12px}
+nav.main a{text-decoration:none;font-weight:550;font-size:15px}
+nav.main a:hover{color:var(--signal)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer;color:var(--granite)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+select.cur{font:600 13px var(--sans);border:1px solid var(--rule);border-radius:6px;padding:7px 8px;background:#fff;color:var(--ink)}
+.hdr .btn{padding:10px 16px;font-size:15px}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:#1d3d5e var(--img) center bottom/cover}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,24,42,.88) 0%,rgba(9,24,42,.55) 50%,rgba(9,24,42,.12) 100%);-webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.25) 82%);mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.25) 82%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:72px 24px 250px}
+.hero h1{font-size:clamp(40px,5.6vw,76px);font-weight:800;font-stretch:118%;letter-spacing:-.02em;max-width:12ch}
+.hero .sub{font-size:21px;color:#d8e3ee;max-width:40ch;margin:22px 0 30px}
+.finder{background:#fff;color:var(--ink);border-radius:10px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:4px;max-width:620px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.finder label{display:block;padding:8px 12px;border-radius:6px}
+.finder label:hover{background:#eef2f6}
+.finder span{display:block;font-size:12px;font-weight:600;color:var(--granite)}
+.finder select{width:100%;border:0;background:transparent;font:650 16px var(--sans);color:var(--ink);padding:2px 0;appearance:none;cursor:pointer}
+.finder .btn{margin:4px}
+
+/* departure board: the one bold element */
+.board{background:var(--board);border-radius:10px;padding:18px 0 8px;box-shadow:0 30px 70px rgba(0,0,0,.45);font-family:var(--sans)}
+.board-top{display:flex;justify-content:space-between;align-items:center;padding:0 20px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
+.board-top strong{font-size:20px;font-stretch:115%}
+.board-top span{font-size:13px;color:#9fb7cf}
+.clock{width:44px;height:44px}
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;color:#fff;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.row:hover{background:rgba(255,255,255,.06)}
+.row .days{font:700 15px var(--sans);color:#fff;background:rgba(255,255,255,.12);border-radius:4px;text-align:center;padding:4px 0}
+.row .nm{font-weight:700;font-size:17px;display:block}
+.row .via{font-size:13px;color:#9fb7cf;display:block}
+.row .pr{font-weight:700;font-size:15px;text-align:right;white-space:nowrap}
+.row .pr small{display:block;font-weight:500;font-size:11px;color:#9fb7cf}
+.tag{display:inline-block;font:700 11px var(--sans);background:var(--signal);color:#fff;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.flap{display:inline-block;animation:flap .5s cubic-bezier(.3,1.4,.6,1) both}
+@keyframes flap{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+.board-foot{padding:10px 20px 6px;font-size:13px;color:#9fb7cf}
+
+/* trust strip */
+.trust{background:#fff;border-bottom:1px solid var(--rule)}
+.trust ul{list-style:none;margin:0 auto;padding:22px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:var(--wrap)}
+.trust li{font:500 15px/1.35 var(--sans);color:var(--granite);padding-left:14px;border-left:3px solid var(--signal)}
+.trust b{display:block;color:var(--ink);font-size:17px}
+
+section.block{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.head p{margin:12px 0 0}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:stretch}
+.mapcard{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
+svg.ch{width:100%;height:auto}
+.route{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:stroke-width .15s,opacity .15s}
+.route.dim{opacity:.25}
+.route.on{stroke-width:9}
+.city circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.city text{font:600 15px var(--sans);fill:var(--ink)}
+.city.hub circle{fill:var(--signal);stroke:#fff;stroke-width:3}
+.city.hub text{font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.legend button{font:600 14px var(--sans);border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 12px 7px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.legend i{width:14px;height:6px;border-radius:3px;display:inline-block}
+.panel{background:var(--ink);color:#fff;border-radius:12px;padding:32px;display:flex;flex-direction:column}
+.panel h3{font-size:30px;margin-bottom:6px}
+.panel .meta{font:500 14px var(--sans);color:#9fb7cf;margin-bottom:16px}
+.panel p{color:#d8e3ee}
+.panel ul{list-style:none;padding:0;margin:auto 0 0}
+.panel li a{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.15);text-decoration:none;font:600 16px var(--sans)}
+.panel li a:hover{color:#ffb3b5}
+
+/* journeys */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 14px var(--sans);border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--rule);display:flex;flex-direction:column;text-decoration:none;cursor:pointer}
+.card .img{aspect-ratio:4/3;background-size:cover;background-position:center;position:relative}
+.card .img .tag{position:absolute;top:14px;left:14px;margin:0;font-size:12px;padding:3px 8px}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{margin-bottom:10px}
+.stops{font:500 14px var(--sans);color:var(--granite);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-bottom:14px}
+.stops i{width:14px;height:2px;background:var(--rule);display:inline-block}
+.inc{display:flex;gap:14px;flex-wrap:wrap;font:500 13px var(--sans);color:var(--lake);margin-bottom:18px}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans)}
+.card .foot b{font-size:22px}
+.card .foot small{display:block;color:var(--granite);font-size:12px}
+.card .foot span{font-weight:650;font-size:14px;color:var(--signal)}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--rule);border-radius:10px;padding:40px;text-align:center;font-family:var(--sans)}
+
+/* day trips */
+.trips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.trip{border-top:3px solid var(--ink);padding-top:14px;font-family:var(--sans)}
+.trip b{display:block;font-size:18px}
+.trip span{color:var(--granite);font-size:14px}
+
+/* steps */
+.steps-sec{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--board);color:#fff;font:800 18px var(--sans);margin-bottom:18px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--granite)}
+
+/* planners */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.team .photo{aspect-ratio:3/2;border-radius:12px;background-size:cover;background-position:center}
+.note{font-size:24px;line-height:1.5;margin:20px 0}
+.placeholder{background:#fff6d6;border:1px dashed #d9b84a;border-radius:6px;padding:2px 6px;font-size:.85em}
+.sig{font:600 16px var(--sans)}
+.sig small{display:block;font-weight:500;color:var(--granite)}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rev{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:26px;position:relative}
+.rev .stars{color:var(--signal);letter-spacing:2px;font-size:18px}
+.rev .who{font:600 14px var(--sans);color:var(--granite);margin-top:14px}
+.rev .samp{position:absolute;top:14px;right:14px;font:600 11px var(--sans);background:#fff6d6;border:1px dashed #d9b84a;border-radius:4px;padding:1px 6px;color:#7a6211}
+
+/* stories */
+.stories{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.story{border-radius:12px;overflow:hidden;position:relative;min-height:440px;color:#fff;display:flex;align-items:flex-end;background-size:cover;background-position:center;text-decoration:none;cursor:pointer}
+.story::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,24,42,.92),rgba(9,24,42,.1) 65%)}
+.story>div{position:relative;padding:32px}
+.story h3{font-size:32px}
+.story .ko{font:600 16px var(--sans);color:#ffc9cb;margin:6px 0 10px}
+.story p{color:#d8e3ee;max-width:46ch;margin-bottom:0}
+
+/* enquiry */
+.enq{background:var(--board);color:#fff}
+.enq-in{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.enq .lede{color:#c3d3e3}
+.form{background:#fff;color:var(--ink);border-radius:12px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{font:600 14px var(--sans);display:block}
+.form input,.form select{width:100%;margin-top:6px;border:1px solid var(--rule);border-radius:6px;padding:12px;font:500 16px var(--sans);color:var(--ink);background:#fff}
+.form .full{grid-column:1/-1}
+.form .row2{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.form .hint{font:500 13px var(--sans);color:var(--granite)}
+.ok{grid-column:1/-1;background:#e7f3f1;color:var(--lake);border-radius:6px;padding:14px;font:600 15px var(--sans);display:none}
+.contact-alt{display:grid;gap:14px;margin-top:28px;font-family:var(--sans)}
+.contact-alt a{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:600}
+.contact-alt small{display:block;font-weight:500;color:#9fb7cf}
+
+footer{background:#081c33;color:#9fb7cf;font:500 14px/1.6 var(--sans);padding:56px 0 100px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+footer a{display:block;text-decoration:none}
+footer a:hover{color:#fff}
+.partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.partners span{border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:6px 10px;color:#c9d6e3}
+
+/* mobile action bar */
+.mbar{display:none}
+
+/* ---------- tour page ---------- */
+#tour{display:none}
+body.tour-open #home{display:none}
+body.tour-open #tour{display:block}
+.crumbs{font:500 14px var(--sans);color:var(--granite);padding:20px 0}
+.crumbs button{background:none;border:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer;padding:0}
+.t-hero{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px;border-radius:12px;overflow:hidden}
+.t-hero div{background-size:cover;background-position:center}
+.t-hero div:first-child{grid-row:1/3}
+.t-hero div:nth-child(4){grid-column:2/4}
+.t-layout{display:grid;grid-template-columns:1fr 380px;gap:56px;padding:40px 0 96px}
+.t-layout h1{font-size:clamp(36px,4.5vw,58px);font-weight:800;font-stretch:115%}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 28px;font-family:var(--sans)}
+.facts .best{background:var(--signal);color:#fff;border-radius:6px;padding:6px 12px;font:700 14px var(--sans);font-style:normal}
+.facts span{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px 12px;font-size:14px;font-weight:600}
+.line{display:flex;align-items:center;margin:28px 0 40px;font-family:var(--sans)}
+.line .st{text-align:center;flex:none}
+.line .st b{display:block;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--board);margin:0 auto 8px}
+.line .st.end b{background:var(--board)}
+.line .st span{font-weight:700;font-size:15px;display:block}
+.line .st small{color:var(--granite);font-size:13px}
+.line .tr{flex:1;height:4px;background:var(--board);margin:0 -4px 46px}
+.days-list{border-top:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px 1fr auto 20px;gap:16px;align-items:center;padding:20px 0;font-family:var(--sans)}
+summary::-webkit-details-marker{display:none}
+summary .d{font-weight:700;color:var(--signal);font-size:15px}
+summary .tt{font-weight:700;font-size:19px}
+summary .ov{font-size:14px;color:var(--granite)}
+details[open] summary .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s}
+details p{padding:0 0 22px 88px;color:var(--granite);margin:0}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px}
+.incl ul{padding-left:20px;margin:12px 0 0}
+.incl li{margin-bottom:6px}
+.side{position:sticky;top:96px;align-self:start;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:26px;font-family:var(--sans)}
+.side .from{color:var(--granite);font-size:14px}
+.side .big{font-size:38px;font-weight:800;font-stretch:110%}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.tiers button{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:10px;text-align:left;cursor:pointer;font:600 14px var(--sans);color:var(--ink)}
+.tiers button small{display:block;color:var(--granite);font-weight:500}
+.tiers button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.side label{display:block;font-weight:600;font-size:14px;margin-top:12px}
+.side select{width:100%;margin-top:6px;border:1px solid var(--rule);border-radius:6px;padding:11px;font:500 15px var(--sans);background:#fff;color:var(--ink)}
+.side .btn{width:100%;justify-content:center;margin-top:18px}
+.side .fine{font-size:13px;color:var(--granite);margin-top:12px;line-height:1.45}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  nav.main{display:none}
+  .hero-in,.mapgrid,.team,.enq-in,.stories,.t-layout{grid-template-columns:1fr}
+  .grid,.reviews{grid-template-columns:1fr 1fr}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .side{position:static}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hdr{height:60px;gap:10px}
+  .logo small,.hdr .btn,.seg{display:none}
+  .hero-in{padding:40px 20px 190px;gap:32px}
+  .hero-bg{background:#1f3c63 var(--img) center bottom/auto 560px no-repeat}
+  .hero .sub{font-size:18px}
+  .finder{grid-template-columns:1fr 1fr}
+  .finder .btn{grid-column:1/-1;justify-content:center}
+  .row{grid-template-columns:48px 1fr auto;padding:11px 14px;gap:10px}
+  .row .nm{font-size:15px}
+  .grid,.reviews,.steps,.trips,.form,.incl,.foot-grid{grid-template-columns:1fr}
+  .trips{grid-template-columns:1fr 1fr}
+  section.block{padding:64px 0}
+  .head{flex-direction:column;align-items:start}
+  .story{min-height:360px}
+  .t-hero{grid-template-columns:1fr 1fr;grid-template-rows:200px 120px}
+  .t-hero div:first-child{grid-row:auto;grid-column:1/3}
+  .t-hero div:nth-child(4){display:none}
+  summary{grid-template-columns:56px 1fr 20px}
+  summary .ov{display:none}
+  details p{padding-left:0}
+  .line .st span{font-size:13px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--rule)}
+  .mbar .btn{flex:1;justify-content:center;padding:13px}
+}
+</style>
+</head>
+<body>
+
+<div class="concept">Website concept for Jungfrau Tours AG. Illustrations stand in for your own photography, and text marked as sample is a placeholder.</div>
+
+<header>
+  <div class="wrap hdr">
+    <a class="logo" href="#" data-home>
+      <span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 2h4v5h5v4h-5v5H7v-5H2V7h5z" fill="#fff"/></svg></span>
+      <span>Jungfrau Tours<small>Swiss train journeys from Interlaken</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#journeys" data-home>Journeys</a>
+      <a href="#map" data-home>Rail map</a>
+      <a href="#daytrips" data-home>Day trips</a>
+      <a href="#how" data-home>How it works</a>
+      <a href="#team" data-home>About us</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="seg" role="group" aria-label="Language">
+        <button aria-pressed="true" data-lang="en">EN</button>
+        <button aria-pressed="false" data-lang="de">DE</button>
+        <button aria-pressed="false" data-lang="ko">한국어</button>
+      </div>
+      <select class="cur" id="cur" aria-label="Currency">
+        <option value="CHF">CHF</option><option value="USD">USD</option><option value="EUR">EUR</option>
+        <option value="GBP">GBP</option><option value="INR">INR</option><option value="KRW">KRW</option>
+      </select>
+      <a class="btn btn-red" href="#plan" data-home>Plan my trip</a>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-bg" data-scene="hero" role="img" aria-label="Illustration of a red panoramic train crossing a viaduct below the Matterhorn"></div>
+    <div class="wrap hero-in">
+      <div>
+        <h1 data-i18n="h1">Switzerland by train, planned in Interlaken.</h1>
+        <p class="sub" data-i18n="sub">Scenic rail journeys with handpicked hotels and mountain tickets included. Our local team designs your trip and stays with you on the way.</p>
+        <form class="finder" id="finder" aria-label="Find a journey">
+          <label><span data-i18n="when">When</span>
+            <select id="f-season"><option value="any">Any month</option><option value="summer">Apr – Nov</option><option value="winter">Dec – Mar</option></select></label>
+          <label><span data-i18n="len">How long</span>
+            <select id="f-len"><option value="any">Any length</option><option value="short">Up to 7 days</option><option value="long">8+ days</option></select></label>
+          <label><span data-i18n="style">Style</span>
+            <select id="f-style"><option value="all">Any style</option><option value="classic">Classic</option><option value="luxury">Luxury</option><option value="story">Story-led</option><option value="europe">Beyond Switzerland</option></select></label>
+          <button class="btn btn-red" type="submit" data-i18n="find">Show journeys</button>
+        </form>
+      </div>
+
+      <div class="board" aria-label="Featured journeys">
+        <div class="board-top">
+          <div><strong>Departures</strong><br><span>Featured journeys from Interlaken</span></div>
+          <svg class="clock" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#fff"/><g stroke="#000" stroke-width="2"><line x1="22" y1="5" x2="22" y2="9"/><line x1="22" y1="35" x2="22" y2="39"/><line x1="5" y1="22" x2="9" y2="22"/><line x1="35" y1="22" x2="39" y2="22"/></g><line id="hh" x1="22" y1="22" x2="22" y2="12" stroke="#000" stroke-width="3.2" stroke-linecap="round"/><line id="mh" x1="22" y1="22" x2="22" y2="7" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><g id="sh"><line x1="22" y1="26" x2="22" y2="9" stroke="#D8232A" stroke-width="1.2"/><circle cx="22" cy="9" r="2.4" fill="#D8232A"/></g></svg>
+        </div>
+        <div id="board-rows"></div>
+        <div class="board-foot">Prices per person, from. Click any journey to see the day-by-day plan.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <ul>
+      <li><b>40+ years</b>Planning Swiss trips from Interlaken</li>
+      <li><b>Official SBB agent</b>Swiss Federal Railways tickets and seats</li>
+      <li><b>Reply in 1 business day</b>A real person reads every request</li>
+      <li><b>Hotels we know</b>Each one chosen by our team</li>
+    </ul>
+  </div>
+
+  <section class="block" id="map">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>Pick a line, we'll build the trip</h2>
+        <p class="lede">Most of our guests start with a train they've dreamed about. Choose one to see what it's like and which journeys use it.</p></div>
+      </div>
+      <div class="mapgrid">
+        <div class="mapcard">
+          <svg class="ch" viewBox="0 0 1000 640" role="img" aria-label="Map of Switzerland's scenic rail lines">
+            <path d="M60 420L110 380 150 330 200 290 250 230 300 190 360 170 420 120 480 90 560 70 620 80 680 100 720 90 780 130 830 170 900 200 940 260 920 320 880 350 900 410 860 470 800 450 740 470 700 520 660 600 610 610 580 540 530 500 480 540 420 580 360 580 300 540 240 500 180 470 120 470 70 460Z" fill="#EAF0F5" stroke="#C9D4DE" stroke-width="2"/>
+            <path d="M140 400c40-10 70 0 90 20" fill="none" stroke="#9cc1d8" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+            <path d="M340 335c30-5 60 5 95 0" fill="none" stroke="#9cc1d8" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+            <g id="routes"></g>
+            <g id="cities"></g>
+          </svg>
+          <div class="legend" id="legend"></div>
+        </div>
+        <aside class="panel" id="panel" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="journeys" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>Journeys</h2><p class="lede">Every price shows what's included. Change any day, hotel or train.</p></div>
+        <div class="chips" id="chips" role="group" aria-label="Filter journeys">
+          <button aria-pressed="true" data-f="all">All</button>
+          <button aria-pressed="false" data-f="classic">Classic</button>
+          <button aria-pressed="false" data-f="luxury">Luxury</button>
+          <button aria-pressed="false" data-f="story">Story-led</button>
+          <button aria-pressed="false" data-f="europe">Beyond Switzerland</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+
+      <div class="trips" id="daytrips">
+        <div class="trip"><b>Harder Kulm</b><span>Funicular above Interlaken, half day</span></div>
+        <div class="trip"><b>Stockhorn</b><span>Cable car over Lake Thun</span></div>
+        <div class="trip"><b>Rochers de Naye</b><span>Cogwheel train from Montreux</span></div>
+        <div class="trip"><b>Lake Thun &amp; Lake Brienz</b><span>Boat day on both lakes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block steps-sec" id="how">
+    <div class="wrap">
+      <div class="head"><h2>How planning works</h2></div>
+      <ol class="steps">
+        <li><h3>Tell us the trip you imagine</h3><p>Four quick questions, or pick a journey and say what to change. No payment, no commitment.</p></li>
+        <li><h3>Get a plan from Interlaken</h3><p>Within one business day, a planner sends a day-by-day route, hotels and a fixed price in CHF.</p></li>
+        <li><h3>Travel with everything in hand</h3><p>Tickets, seat reservations and hotel vouchers arrive by email. Your planner is a phone call away during the trip.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="team">
+    <div class="wrap team">
+      <div class="photo ph" data-scene="lake-dawn" role="img" aria-label="The Jungfrau Tours team"></div>
+      <div>
+        <h2>Small team, local knowledge</h2>
+        <p class="note"><span class="placeholder">Luca's welcome note goes here: two or three sentences in his own words about why the team plans trips the way it does.</span></p>
+        <p class="sig">Luca Seematter<small>Owner and CEO, Jungfrau Tours AG, Interlaken</small></p>
+        <p style="margin-top:22px;color:var(--granite)">We live under the Eiger, ride these trains ourselves and visit every hotel we book. That's why we can tell you which side of the carriage to sit on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><h2>What guests say</h2><p class="lede">This section shows live reviews from Google and Tripadvisor. The three below are layout placeholders.</p></div></div>
+      <div class="reviews">
+        <div class="rev"><span class="samp">Sample</span><div class="stars" aria-label="5 stars">★★★★★</div><p>Placeholder for a real guest review about the planning experience, around 40 words long.</p><div class="who">Guest name, country, journey taken</div></div>
+        <div class="rev"><span class="samp">Sample</span><div class="stars" aria-label="5 stars">★★★★★</div><p>Placeholder for a real guest review mentioning a specific hotel or train moment.</p><div class="who">Guest name, country, journey taken</div></div>
+        <div class="rev"><span class="samp">Sample</span><div class="stars" aria-label="5 stars">★★★★★</div><p>Placeholder for a real guest review about help received during the trip.</p><div class="who">Guest name, country, journey taken</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><h2>Journeys with a story</h2><p class="lede">Some trips follow a film or a famous traveller.</p></div></div>
+      <div class="stories">
+        <a class="story ph" data-scene="lake" data-open="cloy">
+          <div><h3>Crash Landing On You</h3><div class="ko">사랑의 불시착 촬영지 여행</div><p>Seven days to the filming locations around Lake Brienz, Sigriswil and the Jungfrau region.</p></div>
+        </a>
+        <a class="story ph" data-scene="jungfrau" data-open="goethe">
+          <div><h3>Auf Goethes Spuren</h3><div class="ko">In Goethe's footsteps</div><p>Follow Goethe's journey through Switzerland, with the landscapes he wrote about.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block enq" id="plan">
+    <div class="wrap enq-in">
+      <div>
+        <h2>Start with four questions</h2>
+        <p class="lede" style="margin-top:14px">That's all we need to send a first plan. We'll ask about the details later, once you like the route.</p>
+        <div class="contact-alt">
+          <a href="tel:+41338283232"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>+41 33 828 32 32<small>Mon–Fri, 09:00–17:00 Swiss time</small></span></a>
+          <a href="mailto:info@jungfrautours.ch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>info@jungfrautours.ch<small>Or message us, whichever suits you</small></span></a>
+        </div>
+      </div>
+      <form class="form" id="enq">
+        <label>Your name<input required autocomplete="name"></label>
+        <label>Email<input type="email" required autocomplete="email"></label>
+        <label>When are you travelling?<select><option>Not sure yet</option><option>Spring (Mar–May)</option><option>Summer (Jun–Aug)</option><option>Autumn (Sep–Nov)</option><option>Winter (Dec–Feb)</option></select></label>
+        <label>How many travellers?<select><option>2 adults</option><option>1 adult</option><option>Family with children</option><option>Group of 3–8</option><option>Larger group</option></select></label>
+        <div class="row2"><button class="btn btn-red" type="submit">Send my request</button><span class="hint">Free and with no commitment. We reply within one business day.</span></div>
+        <div class="ok" id="ok">This is a concept page, so nothing was sent. On the live site, this request goes straight to the planners in Interlaken.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ TOUR PAGE ============ -->
+<main id="tour">
+  <div class="wrap">
+    <div class="crumbs"><a href="#journeys">Journeys</a> / Highlights of Switzerland</div>
+    <div class="t-hero">
+      <div class="ph" data-scene="matterhorn-dusk"></div>
+      <div class="ph" data-scene="city"></div>
+      <div class="ph" data-scene="jungfrau-day"></div>
+      <div class="ph" data-scene="winter"></div>
+    </div>
+
+    <div class="t-layout">
+      <div>
+        <h1>Highlights of Switzerland</h1>
+        <div class="facts"><span>7 days, 6 nights</span><span>April to November</span><span>1st-class rail</span><span>3 mountain summits</span><em class="best">Bestseller</em></div>
+        <p class="lede">Lucerne's old town, Mt. Titlis, the Jungfraujoch and the Matterhorn from Gornergrat, joined by some of the country's best panoramic trains. Our most-booked first trip to Switzerland.</p>
+
+        <div class="line" aria-label="Route">
+          <div class="st"><b></b><span>Lucerne</span><small>2 nights</small></div><div class="tr"></div>
+          <div class="st"><b></b><span>Interlaken</span><small>2 nights</small></div><div class="tr"></div>
+          <div class="st"><b></b><span>Zermatt</span><small>2 nights</small></div><div class="tr"></div>
+          <div class="st end"><b></b><span>Home</span><small>Day 7</small></div>
+        </div>
+
+        <h2 style="font-size:32px;margin-bottom:12px">Day by day</h2>
+        <div class="days-list">
+          <details open><summary><span class="d">Day 1</span><span class="tt">Arrive in Lucerne</span><span class="ov">Lucerne</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Train from your Swiss airport or border station. Walk the old town, Chapel Bridge, the Lion Monument and the Glacier Garden. Optional boat cruise in the afternoon.</p></details>
+          <details><summary><span class="d">Day 2</span><span class="tt">Mt. Titlis, 3,020 m</span><span class="ov">Lucerne</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Train to Engelberg, then the revolving Titlis Rotair. Glacier cave, Ice Flyer, Cliff Walk and a stop at Lake Trübsee.</p></details>
+          <details><summary><span class="d">Day 3</span><span class="tt">Luzern–Interlaken Express</span><span class="ov">Interlaken</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Panoramic train past five lakes, with a reserved seat. Optional funicular up Harder Kulm for sunset.</p></details>
+          <details><summary><span class="d">Day 4</span><span class="tt">Jungfraujoch, Top of Europe</span><span class="ov">Interlaken</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Eiger Express to 3,454 m. Sphinx terrace, Ice Palace and views over the Aletsch Glacier.</p></details>
+          <details><summary><span class="d">Day 5</span><span class="tt">Through the Lötschberg to Zermatt</span><span class="ov">Zermatt</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Along Lake Thun, through the Lötschberg base tunnel to Visp, then the Matterhorn Gotthard Railway to car-free Zermatt.</p></details>
+          <details><summary><span class="d">Day 6</span><span class="tt">Gornergrat and the Matterhorn</span><span class="ov">Zermatt</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Cogwheel railway to 3,089 m. Get off at Riffelsee on the way down for the reflection of the Matterhorn.</p></details>
+          <details><summary><span class="d">Day 7</span><span class="tt">Travel home</span><span class="ov">Departure</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Train to your airport or border station, with stopover options in Geneva, Bern or Zurich.</p></details>
+        </div>
+
+        <div class="incl">
+          <div><h3>Included</h3><ul><li>6 nights in your chosen hotels, with breakfast</li><li>1st-class rail for the whole route</li><li>Tickets for Mt. Titlis, Jungfraujoch and Gornergrat</li><li>Seat reservation, Lucerne to Interlaken</li><li>Itinerary and travel documents by email</li><li>Reduced prices on extra excursions</li><li>Service, taxes and VAT</li></ul></div>
+          <div><h3>Not included</h3><ul><li>Lunch and dinner</li><li>Flights to Switzerland</li></ul></div>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Request this journey">
+        <div class="from">Per person, from</div>
+        <div class="big" id="t-price">CHF 2,245</div>
+        <div class="tiers" id="tiers" role="group" aria-label="Hotel and room">
+          <button aria-pressed="true" data-p="2245">3-star<small>Double room</small></button>
+          <button aria-pressed="false" data-p="2545">3-star<small>Single room</small></button>
+          <button aria-pressed="false" data-p="2385">4-star<small>Double room</small></button>
+          <button aria-pressed="false" data-p="2795">4-star<small>Single room</small></button>
+        </div>
+        <label>Travel month<select><option>Not sure yet</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option></select></label>
+        <label>Travellers<select><option>2 adults</option><option>1 adult</option><option>Family</option><option>Group</option></select></label>
+        <a class="btn btn-red" href="#plan" data-home>Request this journey</a>
+        <p class="fine">Free, with no commitment. A planner replies within one business day and can change any day, hotel or train.</p>
+        <p class="fine" id="t-note"></p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Jungfrau Tours AG</b>Strandbadstrasse 3<br>CH-3800 Interlaken<br>+41 33 828 32 32<br>info@jungfrautours.ch</div>
+      <div><b>Travel</b><a href="#journeys" data-home>Journeys</a><a href="#map" data-home>Rail map</a><a href="#daytrips" data-home>Day trips</a><a href="#">Travel journal</a></div>
+      <div><b>Company</b><a href="#team" data-home>About us</a><a href="#">Reviews</a><a href="#">Booking terms</a><a href="#">Privacy</a></div>
+      <div><b>Partners</b><a href="#">Travel agents and B2B login</a><a href="#">Hotel login</a><a href="#">Groups and incentives</a></div>
+    </div>
+    <div class="partners"><span>Official agent SBB CFF FFS</span><span>Swiss Travel Association SRV</span><span>Interlaken Tourism</span><span>Travel Switzerland official retailer</span><span>ETOA</span></div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-line" href="tel:+41338283232">+41 33 828 32 32</a><a class="btn btn-red" href="#plan" data-home>Plan my trip</a></div>
+
+<script>
+/* Swiss rail-poster illustrations, drawn as SVG so the page needs no outside images */
+const PAL={
+ day:{sky:["#7fb2d9","#e3f0f7"],far:"#a9c6dc",rock:"#5d7d99",shade:"#3f5d7a",snow:"#fff",snowS:"#d3e2ee",hill:"#3f7f6f",hill2:"#2c5f55",water:"#4f8fb5",sun:null},
+ dusk:{sky:["#1f3c63","#f2a585"],far:"#6c7da0",rock:"#47557a",shade:"#2a365a",snow:"#ffe6d6",snowS:"#d4b0b0",hill:"#1d3550",hill2:"#122640",water:"#3b5d86",sun:"#ffd2a8"},
+ dawn:{sky:["#f3c2a2","#fdf1e6"],far:"#cbb8c6",rock:"#8a7f9b",shade:"#665e80",snow:"#fff",snowS:"#e8d7e0",hill:"#4f7a6e",hill2:"#365b53",water:"#8db0c8",sun:"#fff3e0"},
+ winter:{sky:["#a9cbe6","#f3f8fc"],far:"#c3d6e6",rock:"#6f8aa6",shade:"#506d8c",snow:"#fff",snowS:"#d6e4f0",hill:"#f3f7fb",hill2:"#d9e6f0",water:"#7fa6c6",sun:null},
+ night:{sky:["#081d36","#36618c"],far:"#3f6289",rock:"#2b4a6b",shade:"#1b3352",snow:"#eaf3fb",snowS:"#b2c9de",hill:"#dfe9f2",hill2:"#bfd2e2",water:"#4d739a",sun:"#f4f7fb"}};
+const SC={hero:["matterhorn","dusk",1,1],matterhorn:["matterhorn","day",0],"matterhorn-dusk":["matterhorn","dusk",0],
+ jungfrau:["jungfrau","day",1],"jungfrau-day":["jungfrau","day",0],"jungfrau-dusk":["jungfrau","dusk",0],
+ lake:["lake","day",0],"lake-train":["lake","day",1],"lake-dawn":["lake","dawn",0],city:["city","day",0],
+ winter:["jungfrau","winter",1],"winter-night":["matterhorn","night",0]};
+const SCACHE={};
+function scene(name){
+ if(SCACHE[name])return SCACHE[name];
+ const [shape,pk,train,nosun]=SC[name]||SC.matterhorn, c=PAL[pk]; let g="";
+ g+=`<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky[0]}"/><stop offset="1" stop-color="${c.sky[1]}"/></linearGradient></defs><rect width="1200" height="800" fill="url(#s)"/>`;
+ if(c.sun&&!nosun)g+=`<circle cx="930" cy="200" r="70" fill="${c.sun}" opacity=".85"/>`;
+ g+=`<path d="M0 520L120 410 230 470 360 370 470 450 560 390 700 470 820 360 950 440 1080 380 1200 430V800H0Z" fill="${c.far}"/>`;
+ if(shape==="matterhorn"){
+  g+=`<path d="M380 800L640 150 700 190 770 310 1020 800Z" fill="${c.rock}"/><path d="M640 150L700 190 770 310 1020 800H690Z" fill="${c.shade}"/>`;
+  g+=`<path d="M585 290L640 150 700 190 745 265 705 250 668 300 630 268Z" fill="${c.snow}"/><path d="M640 150L700 190 745 265 705 250Z" fill="${c.snowS}"/>`;
+ }else if(shape==="jungfrau"){
+  g+=`<path d="M40 800L330 280 420 360 560 220 660 330 830 250 1160 800Z" fill="${c.rock}"/><path d="M560 220L660 330 830 250 1160 800H620Z" fill="${c.shade}"/>`;
+  g+=`<path d="M265 400L330 280 420 360 378 388 342 362 300 410Z" fill="${c.snow}"/><path d="M495 320L560 220 660 330 612 340 572 305 530 350Z" fill="${c.snow}"/><path d="M760 330L830 250 905 372 852 360 810 384Z" fill="${c.snowS}"/>`;
+ }else{
+  g+=`<path d="M0 800V470L200 300 330 420 520 250 700 430 900 290 1200 480V800Z" fill="${c.rock}"/><path d="M520 250L700 430 900 290 1200 480V800H560Z" fill="${c.shade}" opacity=".7"/>`;
+  g+=`<path d="M160 335L200 300 245 340 215 352 195 336 175 350Z" fill="${c.snow}"/><path d="M470 295L520 250 575 305 540 312 518 296 495 318Z" fill="${c.snow}"/><path d="M860 325L900 290 945 322 915 333 898 320 878 338Z" fill="${c.snowS}"/>`;
+ }
+ if(shape==="lake"||shape==="city"){
+  g+=`<rect y="560" width="1200" height="240" fill="${c.water}"/>`;
+  for(let i=0;i<7;i++)g+=`<rect x="${(i*173)%1100}" y="${590+i*28}" width="${120+((i*61)%140)}" height="3" rx="1.5" fill="#fff" opacity=".35"/>`;
+  g+=`<path d="M0 640Q160 590 320 630T620 650V800H0Z" fill="${c.hill2}"/>`;
+  if(shape==="city"){
+   g+=`<path d="M380 700L1200 600V628L380 728Z" fill="#6b3f26"/><path d="M380 690L1200 588V604L380 706Z" fill="#a0522d"/>`;
+   g+=`<rect x="830" y="560" width="64" height="120" fill="#7c5236"/><path d="M822 562L862 515 902 562Z" fill="#5a3522"/>`;
+   for(let i=0;i<5;i++){const d=(i*37)%40;g+=`<rect x="${60+i*64}" y="${600-d}" width="50" height="${200+d}" fill="${["#e9dccb","#d9c3a8","#f1e6d8"][i%3]}"/><path d="M${55+i*64} ${602-d}L${85+i*64} ${570-d} ${115+i*64} ${602-d}Z" fill="#8c4a32"/>`;}
+  }
+ }else{
+  g+=`<path d="M0 640Q300 570 600 620T1200 600V800H0Z" fill="${c.hill}"/><path d="M0 720Q400 650 800 710T1200 690V800H0Z" fill="${c.hill2}"/>`;
+ }
+ if(train){
+  const y=shape==="lake"?600:615;
+  g+=`<rect y="${y+40}" width="1200" height="16" fill="#23364a"/>`;
+  for(let x=-30;x<1200;x+=150)g+=`<path d="M${x} 800V${y+56}H${x+150}V800H${x+128}V${y+120}Q${x+75} ${y+64} ${x+22} ${y+120}V800Z" fill="#2c4257"/>`;
+  for(let i=0;i<4;i++){const x=360+i*118;g+=`<rect x="${x}" y="${y}" width="112" height="40" rx="7" fill="#D8232A"/><rect x="${x+6}" y="${y+6}" width="100" height="14" rx="4" fill="#cfe3f2"/><rect x="${x}" y="${y+30}" width="112" height="4" fill="#9c1419"/>`;}
+ }
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">${g}</svg>`;
+ return SCACHE[name]=`url('data:image/svg+xml,${encodeURIComponent(svg)}')`;
+}
+document.querySelectorAll("[data-scene]").forEach(el=>el.style.setProperty("--img",scene(el.dataset.scene)));
+const J = [
+  {id:"highlights",name:"Highlights of Switzerland",days:7,chf:2280,style:"classic",season:"summer",tag:"Bestseller",stops:["Lucerne","Interlaken","Zermatt"],inc:["6 hotel nights","1st-class rail","3 summits"],img:"matterhorn",lines:["goldenpass","jungfrau"]},
+  {id:"goldenpass",name:"Golden Pass Classic",days:7,chf:1995,style:"classic",season:"summer",tag:"Bestseller",stops:["Montreux","Gstaad","Interlaken","Lucerne"],inc:["Hotels","Rail","Panoramic trains"],img:"lake-train",lines:["goldenpass"]},
+  {id:"cloy",name:"Crash Landing On You Experience",days:7,chf:2215,style:"story",season:"summer",stops:["Interlaken","Iseltwald","Sigriswil","Grindelwald"],inc:["Hotels","Rail","Filming locations"],img:"lake-dawn",lines:["jungfrau"]},
+  {id:"vzp",name:"Venice – Zermatt – Paris",days:7,chf:2855,style:"europe",season:"summer",stops:["Venice","Zermatt","Paris"],inc:["Hotels","Rail across 3 countries"],img:"matterhorn-dusk",lines:["glacier"]},
+  {id:"vsp",name:"Venice – St. Moritz – Paris",days:6,chf:2420,style:"europe",season:"summer",stops:["Venice","St. Moritz","Paris"],inc:["Hotels","Rail across 3 countries"],img:"city",lines:["bernina"]},
+  {id:"luxury",name:"Highlights of Switzerland, Luxury Edition",days:14,chf:15500,style:"luxury",season:"summer",tag:"All-inclusive",stops:["Lucerne","Interlaken","Zermatt","St. Moritz"],inc:["All-inclusive","Handpicked hotels","Rail"],img:"jungfrau-dusk",lines:["glacier","goldenpass","jungfrau"]},
+  {id:"gpwinter",name:"Golden Pass Winter Experience",days:null,chf:995,style:"classic",season:"winter",stops:["Montreux","Interlaken","Lucerne"],inc:["Hotels","Rail","Winter excursions"],img:"winter",lines:["goldenpass"]},
+  {id:"alpine",name:"Swiss Alpine Tour",days:null,chf:1095,style:"classic",season:"winter",stops:["Interlaken","Zermatt","Lucerne"],inc:["Hotels","Rail"],img:"winter-night",lines:["glacier"]},
+  {id:"eiger",name:"Grindelwald Eiger Exclusive",days:null,chf:1240,style:"classic",season:"winter",stops:["Interlaken","Grindelwald"],inc:["Hotels","Rail","Eiger views"],img:"jungfrau-day",lines:["jungfrau"]},
+];
+// Indicative rates only; bookings are charged in CHF
+const RATE={CHF:1,USD:1.25,EUR:1.07,GBP:.93,INR:105,KRW:1750};
+let cur="CHF";
+const fmt=chf=>{const v=chf*RATE[cur];const n=Math.round(cur==="KRW"?v/1000:v);return cur==="KRW"?`KRW ${(Math.round(v/10000)*10000).toLocaleString("en")}`:`${cur} ${n.toLocaleString("en")}`};
+const daysTxt=d=>d?`${d} days`:"Ask us";
+
+/* board */
+function renderBoard(){
+  const rows=["highlights","goldenpass","cloy","vzp","luxury"].map(id=>J.find(j=>j.id===id));
+  document.getElementById("board-rows").innerHTML=rows.map((j,i)=>`
+    <button class="row" data-open="${j.id}" style="animation-delay:${i*.08}s">
+      <span class="days flap" style="animation-delay:${.2+i*.12}s">${j.days}d</span>
+      <span><span class="nm">${j.name}${j.tag?`<span class="tag">${j.tag}</span>`:""}</span><span class="via">via ${j.stops.join(", ")}</span></span>
+      <span class="pr flap" style="animation-delay:${.3+i*.12}s">${fmt(j.chf)}<small>per person</small></span>
+    </button>`).join("");
+}
+/* clock: Swiss station clock style */
+function tick(){const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Zurich"}));const s=d.getSeconds(),m=d.getMinutes(),h=d.getHours()%12;
+  const rot=(id,a)=>document.getElementById(id).setAttribute("transform",`rotate(${a} 22 22)`);
+  rot("hh",h*30+m*.5);rot("mh",m*6);rot("sh",Math.min(s*6.15,360));}
+setInterval(tick,1000);tick();
+
+/* journeys grid */
+let filt={style:"all",season:"any",len:"any"};
+function renderGrid(){
+  const list=J.filter(j=>(filt.style==="all"||j.style===filt.style)&&(filt.season==="any"||j.season===filt.season)&&(filt.len==="any"||(filt.len==="short"?(j.days||0)<=7:(j.days||0)>=8)));
+  document.getElementById("grid").innerHTML=list.length?list.map(j=>`
+    <a class="card" data-open="${j.id}" tabindex="0">
+      <div class="img ph" style="--img:${scene(j.img)}">${j.tag?`<span class="tag">${j.tag}</span>`:""}</div>
+      <div class="body">
+        <h3>${j.name}</h3>
+        <div class="stops">${j.stops.map(s=>`<span>${s}</span>`).join("<i></i>")}</div>
+        <div class="inc">${j.inc.map(x=>`<span>✓ ${x}</span>`).join("")}</div>
+        <div class="foot"><div><small>${daysTxt(j.days)}, per person from</small><b>${fmt(j.chf)}</b></div><span>See the plan</span></div>
+      </div></a>`).join(""):`<div class="empty"><p>No journeys match all three choices yet. Tell us what you have in mind and we'll design one.</p><a class="btn btn-red" href="#plan">Plan a custom trip</a></div>`;
+}
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));filt.style=b.dataset.f;renderGrid();});
+document.getElementById("finder").addEventListener("submit",e=>{e.preventDefault();
+  filt={style:f_style.value,season:f_season.value,len:f_len.value};
+  document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===filt.style));
+  renderGrid();document.getElementById("journeys").scrollIntoView();});
+
+/* map */
+const C={Geneva:[85,445],Montreux:[205,425],Bern:[335,280],Interlaken:[395,335],Lucerne:[505,240],Zurich:[560,150],Zermatt:[370,545],Andermatt:[560,370],Chur:[760,300],"St. Moritz":[790,420],Tirano:[850,520],Lugano:[610,560],Jungfraujoch:[425,400]};
+const R={
+  glacier:{name:"Glacier Express",col:"#D8232A",pts:[[370,545],[390,480],[480,420],[560,370],[660,330],[760,300],[790,420]],from:"Zermatt",to:"St. Moritz",time:"About 8 hours",text:"The slow panoramic train across 291 bridges and the Oberalp Pass, from the Matterhorn to the Engadine."},
+  bernina:{name:"Bernina Express",col:"#7A3E9D",pts:[[790,420],[830,470],[850,520]],from:"St. Moritz",to:"Tirano, Italy",time:"About 2.5 hours",text:"A UNESCO World Heritage line that climbs past glaciers, then spirals down to palm trees in Italy."},
+  goldenpass:{name:"GoldenPass Line",col:"#C9952B",pts:[[205,425],[280,380],[395,335],[505,240]],from:"Montreux",to:"Lucerne",time:"About 5 hours",text:"Lake Geneva vineyards to Gstaad, Interlaken and Lucerne. Three lakes, two passes and one change in Interlaken."},
+  gotthard:{name:"Gotthard Panorama Express",col:"#2F6F73",pts:[[505,240],[545,300],[560,370],[600,470],[610,560]],from:"Lucerne",to:"Lugano",time:"About 5.5 hours",text:"A lake steamer across Lake Lucerne, then the historic Gotthard route south to Italian-speaking Ticino."},
+  jungfrau:{name:"Jungfrau Railway",col:"#0B2A4A",pts:[[395,335],[420,360],[425,400]],from:"Interlaken",to:"Jungfraujoch, 3,454 m",time:"About 2 hours",text:"Our home line. Through the Eiger to Europe's highest railway station, with the Aletsch Glacier below."},
+};
+const routesG=document.getElementById("routes"),citiesG=document.getElementById("cities");
+routesG.innerHTML=Object.entries(R).map(([k,r])=>`<polyline class="route" data-r="${k}" points="${r.pts.map(p=>p.join(",")).join(" ")}" stroke="${r.col}"/>`).join("");
+citiesG.innerHTML=Object.entries(C).map(([n,[x,y]])=>`<g class="city ${n==="Interlaken"?"hub":""}"><circle cx="${x}" cy="${y}" r="${n==="Interlaken"?9:6}"/><text x="${x+12}" y="${y+5}">${n}</text></g>`).join("");
+document.getElementById("legend").innerHTML=Object.entries(R).map(([k,r])=>`<button data-r="${k}" aria-pressed="false"><i style="background:${r.col}"></i>${r.name}</button>`).join("");
+function pick(k){const r=R[k];
+  document.querySelectorAll(".route").forEach(p=>{p.classList.toggle("on",p.dataset.r===k);p.classList.toggle("dim",p.dataset.r!==k)});
+  document.querySelectorAll("#legend button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===k));
+  const js=J.filter(j=>j.lines.includes(k));
+  document.getElementById("panel").innerHTML=`<h3>${r.name}</h3><div class="meta">${r.from} to ${r.to}. ${r.time}.</div><p>${r.text}</p>
+   <ul>${js.length?js.map(j=>`<li><a href="#" data-open="${j.id}"><span>${j.name}</span><span>${fmt(j.chf)}</span></a></li>`).join(""):`<li><a href="#plan">Build a trip around this line<span>Ask us</span></a></li>`}</ul>`;}
+document.querySelector(".mapcard").addEventListener("click",e=>{const t=e.target.closest("[data-r]");if(t)pick(t.dataset.r)});
+pick("goldenpass");
+
+/* currency */
+document.getElementById("cur").addEventListener("change",e=>{cur=e.target.value;renderBoard();renderGrid();pick(document.querySelector("#legend [aria-pressed=true]").dataset.r);setTier();});
+
+/* language demo: hero only */
+const T={
+  en:{h1:"Switzerland by train, planned in Interlaken.",sub:"Scenic rail journeys with handpicked hotels and mountain tickets included. Our local team designs your trip and stays with you on the way.",when:"When",len:"How long",style:"Style",find:"Show journeys"},
+  de:{h1:"Die Schweiz mit dem Zug, geplant in Interlaken.",sub:"Panoramareisen mit handverlesenen Hotels und Bergbahn-Tickets inklusive. Unser Team vor Ort plant Ihre Reise und begleitet Sie unterwegs.",when:"Wann",len:"Dauer",style:"Reiseart",find:"Reisen anzeigen"},
+  ko:{h1:"기차로 만나는 스위스, 인터라켄 현지에서 설계합니다.",sub:"엄선한 호텔과 산악열차 티켓이 포함된 파노라마 열차 여행. 현지 전문가가 일정을 짜고 여행 내내 함께합니다.",when:"여행 시기",len:"기간",style:"스타일",find:"여행 보기"}};
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const t=T[b.dataset.lang];document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t[el.dataset.i18n]);
+  document.documentElement.lang=b.dataset.lang;}));
+
+/* tour page routing */
+let tierP=2245;
+function setTier(){document.getElementById("t-price").textContent=fmt(tierP);
+  document.getElementById("t-note").textContent=cur==="CHF"?"":`Shown in ${cur} as a guide. You pay in CHF.`;}
+document.getElementById("tiers").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#tiers button").forEach(x=>x.setAttribute("aria-pressed",x===b));tierP=+b.dataset.p;setTier();});
+function route(){const t=location.hash==="#highlights";document.body.classList.toggle("tour-open",t);if(t){window.scrollTo(0,0);setTier();}}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){e.preventDefault();location.hash="highlights";}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".card"))e.target.click()});
+document.getElementById("enq").addEventListener("submit",e=>{e.preventDefault();document.getElementById("ok").style.display="block";});
+
+route();renderBoard();renderGrid();
+</script>
+</body>
+</html>
